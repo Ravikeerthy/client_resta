@@ -46,14 +46,12 @@ const PosMenuGrid = ({ menuItems, onAdd }) => {
           <Card
             sx={{
               height: "100%",
+              maxWidth: 300,
+              display: "flex",
+              flexDirection: "column",
               borderRadius: 4,
               overflow: "hidden",
               boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-              transition: "all 0.2s ease",
-              "&:hover": {
-                transform: "translateY(-4px)",
-                boxShadow: "0 16px 36px rgba(0,0,0,0.10)",
-              },
             }}
           >
             <CardMedia
@@ -61,14 +59,20 @@ const PosMenuGrid = ({ menuItems, onAdd }) => {
               image={item.image || fallbackImage}
               alt={item.name}
               sx={{
-                height:220,
-                width: 300,
-                objectFit:"cover",
-                objectPosition:"center"
+                height: 220,
+                width: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
               }}
             />
 
-            <CardContent>
+            <CardContent
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                flexGrow: 1,
+              }}
+            >
               <Box
                 sx={{
                   display: "flex",
@@ -94,21 +98,32 @@ const PosMenuGrid = ({ menuItems, onAdd }) => {
               <Typography
                 variant="body2"
                 color="text.secondary"
-                sx={{ mt: 1, 
-                  minHeight: 42 }}
+                sx={{
+                  mt: 1,
+                  height: 44,
+                  overflow: "hidden",
+                  display: "-webkit-box",
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: "vertical",
+                }}
               >
                 {item.description || "Freshly prepared with signature flavor."}
               </Typography>
 
               <Box
                 sx={{
-                  mt: 2,
+                  mt: "auto",
+                  pt: 2,
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
                 }}
               >
-                <Typography variant="h6" color="primary" sx={{ fontWeight: 800 }}>
+                <Typography
+                  variant="h6"
+                  color="primary"
+                  sx={{ fontWeight: 800 }}
+                >
                   ₹ {item.price}
                 </Typography>
 
