@@ -13,9 +13,10 @@ import {
   Typography,
 } from "@mui/material";
 
-import { getAllOrders } from "../../api/orderApi";
+import { getAllOrders, getMyOrders } from "../../api/orderApi";
 import MainNavBar from "../../components/layout/MainNavBar";
 import SmokeBackGround from "../../components/common/SmokeBackGround";
+import { useAuth } from "../../context/AuthContext";
 
 
 
@@ -46,6 +47,7 @@ const getPaymentStatusColor = (paymentStatus) => {
 };
 
 const OrdersPage = () => {
+  const { user } = useAuth();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -56,7 +58,8 @@ const OrdersPage = () => {
         setLoading(true);
         setError("");
 
-        const response = await getAllOrders();
+        const response =
+          user.role === "customer" ? await getMyOrders() : await getAllOrders();
         const orderData =
           response.data.orders || response.data.data || response.data || [];
 
@@ -73,9 +76,9 @@ const OrdersPage = () => {
   }, []);
 
   return (
-    <> 
-    <MainNavBar />
-    <SmokeBackGround>    
+    <>
+      <MainNavBar />
+      <SmokeBackGround>
         <Box
           sx={{
             minHeight: "100vh",

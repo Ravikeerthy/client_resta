@@ -33,6 +33,11 @@ const MenuCard = ({ item, onAddToCart }) => {
         height="220"
         image={item.image || fallbackImage}
         alt={item.name}
+        sx={{
+          height: 260,
+          width: "100%",
+          objectFit: "cover",
+        }}
       />
 
       <CardContent
@@ -44,7 +49,12 @@ const MenuCard = ({ item, onAddToCart }) => {
           flexGrow: 1,
         }}
       >
-        <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={2}>
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="flex-start"
+          spacing={2}
+        >
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
             {item.name}
           </Typography>
@@ -64,14 +74,22 @@ const MenuCard = ({ item, onAddToCart }) => {
           color="text.secondary"
           sx={{
             lineHeight: 1.7,
-            minHeight: 48,
+            minHeight: 72,
+            maxHeight: 72,
+            overflow: "hidden",
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            maxWidth: 200,
           }}
         >
-          {item.description || "Freshly prepared and served with signature flavor."}
+          {item.description ||
+            "Freshly prepared and served with signature flavor."}
         </Typography>
 
         <Stack
-          direction="row"
+          display:flex
+          // direction="row"
           justifyContent="space-between"
           alignItems="center"
           sx={{ mt: "auto", pt: 1 }}
@@ -79,8 +97,13 @@ const MenuCard = ({ item, onAddToCart }) => {
           <Typography variant="h6" color="primary" sx={{ fontWeight: 800 }}>
             ₹ {item.price}
           </Typography>
-
-          <Button variant="contained" onClick={() => onAddToCart(item)}>
+          <Button
+            variant="contained"
+            onClick={() => {
+              console.log("Clicked:", item);
+              onAddToCart(item);
+            }}
+          >
             Add to Cart
           </Button>
         </Stack>

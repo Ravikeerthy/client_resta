@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import HomePage from "../pages/customer/HomePage"
+import HomePage from "../pages/customer/HomePage";
 import LoginPage from "../pages/auth/LoginPage";
 import RegisterPage from "../pages/auth/RegisterPage";
 import MenuPage from "../pages/customer/MenuPage";
@@ -14,7 +14,10 @@ import MenuManagementPage from "../pages/admin/MenuManagementPage";
 import RoleRoute from "../components/common/RoleRoute";
 import KitchenPage from "../pages/kitchen/KitchenPage";
 import StaffManagementPage from "../pages/admin/StaffManagementPage";
-
+import CartPage from "../pages/customer/CartPage";
+import ReserveTablePage from "../pages/customer/ReserveTablePage";
+import AdminReservationsPage from "../pages/admin/AdminReservationsPage";
+import MyReservationsPage from "../pages/customer/MyReservationsPage";
 
 const AppRoutes = () => {
   return (
@@ -101,6 +104,40 @@ const AppRoutes = () => {
           <RoleRoute allowedRoles={["admin"]}>
             <StaffManagementPage />
           </RoleRoute>
+        }
+      />
+      <Route
+        path="/cart"
+        element={
+          <ProtectedRoute>
+            <CartPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/reserve-table"
+        element={
+          <ProtectedRoute allowedRoles={["customer"]}>
+            <ReserveTablePage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/reservations"
+        element={
+          <ProtectedRoute allowedRoles={["admin", "waiter"]}>
+            <AdminReservationsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/my-reservations"
+        element={
+          <ProtectedRoute allowedRoles={["customer"]}>
+            <MyReservationsPage />
+          </ProtectedRoute>
         }
       />
     </Routes>

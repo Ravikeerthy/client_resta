@@ -5,27 +5,34 @@ const CartContext = createContext(null);
 export const CartProvider = ({ children }) => {
   const [items, setItems] = useState([]);
 
-  const addToCart = (menuItem) => {
-    setItems((prev) => {
-      const existingItem = prev.find((item) => item._id === menuItem._id);
+ const addToCart = (menuItem) => {
+  setItems((prev) => {
+    console.log("Previous:", prev);
 
-      if (existingItem) {
-        return prev.map((item) =>
-          item._id === menuItem._id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
+    const existingItem = prev.find((item) => item._id === menuItem._id);
 
-      return [...prev, { ...menuItem, quantity: 1 }];
-    });
-  };
+    if (existingItem) {
+      const updated = prev.map((item) =>
+        item._id === menuItem._id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+
+      console.log("Updated:", updated);
+      return updated;
+    }
+
+    const updated = [...prev, { ...menuItem, quantity: 1 }];
+    console.log("New:", updated);
+    return updated;
+  });
+};
 
   const increaseQty = (id) => {
     setItems((prev) =>
       prev.map((item) =>
-        item._id === id ? { ...item, quantity: item.quantity + 1 } : item
-      )
+        item._id === id ? { ...item, quantity: item.quantity + 1 } : item,
+      ),
     );
   };
 
@@ -33,9 +40,9 @@ export const CartProvider = ({ children }) => {
     setItems((prev) =>
       prev
         .map((item) =>
-          item._id === id ? { ...item, quantity: item.quantity - 1 } : item
+          item._id === id ? { ...item, quantity: item.quantity - 1 } : item,
         )
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   };
 
@@ -49,7 +56,7 @@ export const CartProvider = ({ children }) => {
 
   const subtotal = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    [items]
+    [items],
   );
 
   const tax = useMemo(() => subtotal * 0.05, [subtotal]);
@@ -67,7 +74,7 @@ export const CartProvider = ({ children }) => {
       tax,
       total,
     }),
-    [items, subtotal, tax, total]
+    [items, subtotal, tax, total],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -58,9 +58,14 @@ const PosMenuGrid = ({ menuItems, onAdd }) => {
           >
             <CardMedia
               component="img"
-              height="170"
               image={item.image || fallbackImage}
               alt={item.name}
+              sx={{
+                height:220,
+                width: 300,
+                objectFit:"cover",
+                objectPosition:"center"
+              }}
             />
 
             <CardContent>
@@ -89,7 +94,8 @@ const PosMenuGrid = ({ menuItems, onAdd }) => {
               <Typography
                 variant="body2"
                 color="text.secondary"
-                sx={{ mt: 1, minHeight: 42 }}
+                sx={{ mt: 1, 
+                  minHeight: 42 }}
               >
                 {item.description || "Freshly prepared with signature flavor."}
               </Typography>

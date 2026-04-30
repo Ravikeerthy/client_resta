@@ -183,7 +183,7 @@ const MenuPage = () => {
           ) : (
             <Grid container spacing={3}>
               {filteredItems.map((item) => (
-                <Grid item xs={12} sm={6} md={4} lg={3} key={item._id}>
+                <Grid item xs={12} sm={6} md={4} key={item._id}>
                   <MenuCard item={item} onAddToCart={addToCart} />
                 </Grid>
               ))}

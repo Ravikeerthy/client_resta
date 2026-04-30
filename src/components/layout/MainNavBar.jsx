@@ -9,6 +9,7 @@ import {
 import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useCart } from "../../context/CartContext";
 
 const navLinkStyles = {
   color: "inherit",
@@ -19,6 +20,10 @@ const MainNavBar = () => {
   const { isAuthenticated, logout, user } = useAuth();
   console.log("NavBar User: ", user);
 
+  const { items } = useCart();
+
+  const cartCount = items.reduce((total, item) => total + item.quantity, 0);
+
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -26,7 +31,7 @@ const MainNavBar = () => {
     navigate("/");
   };
 
-  const isCustomer = user?.role === "customer";
+  const isCustomer = user?.role === "customer" || user?.role === "user" ;
   const isAdmin = user?.role === "admin";
   const isWaiter = user?.role === "waiter";
   const isKitchen = user?.role === "kitchen";
@@ -97,10 +102,24 @@ const MainNavBar = () => {
                 {isCustomer && (
                   <Button
                     component={RouterLink}
-                    to="/orders"
+                    to="/my-reservations"
                     sx={navLinkStyles}
                   >
-                    Orders
+                     My Reservations
+                  </Button>
+                )}
+                {/* {isCustomer && (
+                  <Button component={RouterLink} to="/cart" sx={navLinkStyles}>
+                    Cart ({cartCount})
+                  </Button>
+                )} */}
+                {isCustomer && (
+                  <Button
+                    component={RouterLink}
+                    to="/reserve-table"
+                    sx={navLinkStyles}
+                  >
+                    Reserve Table
                   </Button>
                 )}
 
@@ -145,6 +164,15 @@ const MainNavBar = () => {
                     >
                       Manage Tables
                     </Button>
+
+                    <Button
+                      component={RouterLink}
+                      to="/admin/reservations"
+                      sx={navLinkStyles}
+                    >
+                      Reservations
+                    </Button>
+
                     <Button
                       component={RouterLink}
                       to="/admin/menu"
