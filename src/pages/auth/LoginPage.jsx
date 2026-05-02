@@ -1,4 +1,12 @@
-import { Alert, Box, Button, Card, CardContent, TextField, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -32,7 +40,7 @@ const LoginPage = () => {
       } catch (error) {
         console.error("Login failed:", error);
         setStatus(
-          error?.response?.data?.message || "Login failed. Please try again."
+          error?.response?.data?.message || "Login failed. Please try again.",
         );
       } finally {
         setSubmitting(false);
@@ -73,6 +81,14 @@ const LoginPage = () => {
               error={formik.touched.password && Boolean(formik.errors.password)}
               helperText={formik.touched.password && formik.errors.password}
             />
+
+            <Button
+              component={Link}
+              to="/forgot-password"
+              sx={{ textTransform: "none" }}
+            >
+              Forgot password?
+            </Button>
 
             {formik.status && (
               <Alert severity="error" sx={{ mt: 2 }}>

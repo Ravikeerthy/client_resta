@@ -18,6 +18,8 @@ import CartPage from "../pages/customer/CartPage";
 import ReserveTablePage from "../pages/customer/ReserveTablePage";
 import AdminReservationsPage from "../pages/admin/AdminReservationsPage";
 import MyReservationsPage from "../pages/customer/MyReservationsPage";
+import ResetPassword from "../pages/auth/ResetPassword";
+import ForgotPassword from "../pages/auth/ForgotPassword";
 
 const AppRoutes = () => {
   return (
@@ -140,6 +142,8 @@ const AppRoutes = () => {
           </ProtectedRoute>
         }
       />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password/:token" element={<ResetPassword />} />
     </Routes>
   );
 };
