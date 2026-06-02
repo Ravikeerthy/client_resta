@@ -1,4 +1,16 @@
-import { Alert, Box, Button, Card, CardContent, TextField, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  TextField,
+  Typography,
+  FormControl,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
+} from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -9,15 +21,22 @@ const validationSchema = Yup.object({
   name: Yup.string()
     .min(2, "Name must be at least 2 characters")
     .required("Name is required"),
+
   email: Yup.string()
     .email("Enter a valid email address")
     .required("Email is required"),
+
   password: Yup.string()
     .min(6, "Password must be at least 6 characters")
     .required("Password is required"),
+
   confirmPassword: Yup.string()
     .oneOf([Yup.ref("password")], "Passwords must match")
     .required("Confirm password is required"),
+
+  role: Yup.string()
+    .oneOf(["customer", "admin"])
+    .required("Role is required"),
 });
 
 const RegisterPage = () => {
@@ -30,8 +49,11 @@ const RegisterPage = () => {
       email: "",
       password: "",
       confirmPassword: "",
+      role: "customer",
     },
+
     validationSchema,
+
     onSubmit: async (values, { setSubmitting, setStatus, resetForm }) => {
       try {
         setStatus(null);
@@ -40,6 +62,7 @@ const RegisterPage = () => {
           name: values.name,
           email: values.email,
           password: values.password,
+          role: values.role,
         };
 
         await register(payload);
@@ -48,7 +71,8 @@ const RegisterPage = () => {
       } catch (error) {
         console.error("Registration failed:", error);
         setStatus(
-          error?.response?.data?.message || "Registration failed. Please try again."
+          error?.response?.data?.message ||
+            "Registration failed. Please try again."
         );
       } finally {
         setSubmitting(false);
@@ -59,9 +83,14 @@ const RegisterPage = () => {
   return (
     <AuthSplitLayout
       title="Create account"
-      subtitle="Register as a customer to explore menu items and place orders."
+      subtitle="Register as a user or demo admin to explore the restaurant POS system."
     >
-      <Card sx={{ borderRadius: 5, boxShadow: "0 14px 36px rgba(0,0,0,0.08)" }}>
+      <Card
+        sx={{
+          borderRadius: 5,
+          boxShadow: "0 14px 36px rgba(0,0,0,0.08)",
+        }}
+      >
         <CardContent sx={{ p: 4 }}>
           <Box component="form" onSubmit={formik.handleSubmit} noValidate>
             <TextField
@@ -116,9 +145,35 @@ const RegisterPage = () => {
                 Boolean(formik.errors.confirmPassword)
               }
               helperText={
-                formik.touched.confirmPassword && formik.errors.confirmPassword
+                formik.touched.confirmPassword &&
+                formik.errors.confirmPassword
               }
             />
+
+            <FormControl sx={{ mt: 2 }}>
+              <Typography sx={{ fontWeight: 600, mb: 1 }}>
+                Register As
+              </Typography>
+
+              <RadioGroup
+                row
+                name="role"
+                value={formik.values.role}
+                onChange={formik.handleChange}
+              >
+                <FormControlLabel
+                  value="customer"
+                  control={<Radio />}
+                  label="User"
+                />
+
+                <FormControlLabel
+                  value="admin"
+                  control={<Radio />}
+                  label="Admin"
+                />
+              </RadioGroup>
+            </FormControl>
 
             {formik.status && (
               <Alert severity="error" sx={{ mt: 2 }}>

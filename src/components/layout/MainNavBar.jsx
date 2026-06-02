@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   AppBar,
   Box,
@@ -5,8 +6,15 @@ import {
   Container,
   Toolbar,
   Typography,
+  Drawer,
+  IconButton,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
 } from "@mui/material";
 import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
+import MenuIcon from "@mui/icons-material/Menu";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
@@ -17,24 +25,46 @@ const navLinkStyles = {
 };
 
 const MainNavBar = () => {
-  const { isAuthenticated, logout, user } = useAuth();
-  console.log("NavBar User: ", user);
+  const [open, setOpen] = useState(false);
 
+  const { isAuthenticated, logout, user } = useAuth();
   const { items } = useCart();
+  const navigate = useNavigate();
 
   const cartCount = items.reduce((total, item) => total + item.quantity, 0);
 
-  const navigate = useNavigate();
-
   const handleLogout = () => {
     logout();
+    setOpen(false);
     navigate("/");
   };
 
-  const isCustomer = user?.role === "customer" || user?.role === "user" ;
+  const isCustomer = user?.role === "customer" || user?.role === "user";
   const isAdmin = user?.role === "admin";
   const isWaiter = user?.role === "waiter";
   const isKitchen = user?.role === "kitchen";
+
+  const menuItems = [
+    { label: "Home", path: "/", show: true },
+    { label: "Menu", path: "/menu", show: true },
+
+    { label: "Login", path: "/login", show: !isAuthenticated },
+    { label: "Register", path: "/register", show: !isAuthenticated },
+
+    { label: "My Reservations", path: "/my-reservations", show: isAuthenticated && isCustomer },
+    { label: "Reserve Table", path: "/reserve-table", show: isAuthenticated && isCustomer },
+
+    { label: "POS", path: "/pos", show: isAuthenticated && (isAdmin || isWaiter) },
+    { label: "Orders", path: "/orders", show: isAuthenticated && isWaiter },
+
+    { label: "Dashboard", path: "/admin", show: isAuthenticated && isAdmin },
+    { label: "Manage Orders", path: "/admin/orders", show: isAuthenticated && isAdmin },
+    { label: "Manage Tables", path: "/admin/tables", show: isAuthenticated && isAdmin },
+    { label: "Reservations", path: "/admin/reservations", show: isAuthenticated && isAdmin },
+    { label: "Manage Menu", path: "/admin/menu", show: isAuthenticated && isAdmin },
+    { label: "Kitchen", path: "/kitchen", show: isAuthenticated && (isAdmin || isKitchen) },
+    { label: "Manage Staff", path: "/admin/staff", show: isAuthenticated && isAdmin },
+  ];
 
   return (
     <AppBar
@@ -67,156 +97,69 @@ const MainNavBar = () => {
             </Typography>
           </Box>
 
+          {/* Desktop Navbar */}
           <Box
             sx={{
-              display: "flex",
+              display: { xs: "none", md: "flex" },
               alignItems: "center",
               gap: 1,
               flexWrap: "wrap",
             }}
           >
-            <Button component={RouterLink} to="/" sx={navLinkStyles}>
-              Home
-            </Button>
-
-            <Button component={RouterLink} to="/menu" sx={navLinkStyles}>
-              Menu
-            </Button>
-
-            {!isAuthenticated ? (
-              <>
-                <Button component={RouterLink} to="/login" sx={navLinkStyles}>
-                  Login
-                </Button>
+            {menuItems
+              .filter((item) => item.show)
+              .map((item) => (
                 <Button
+                  key={item.label}
                   component={RouterLink}
-                  to="/register"
-                  variant="contained"
-                  color="primary"
+                  to={item.path}
+                  sx={navLinkStyles}
                 >
-                  Register
+                  {item.label}
                 </Button>
-              </>
-            ) : (
-              <>
-                {isCustomer && (
-                  <Button
-                    component={RouterLink}
-                    to="/my-reservations"
-                    sx={navLinkStyles}
-                  >
-                     My Reservations
-                  </Button>
-                )}
-                {/* {isCustomer && (
-                  <Button component={RouterLink} to="/cart" sx={navLinkStyles}>
-                    Cart ({cartCount})
-                  </Button>
-                )} */}
-                {isCustomer && (
-                  <Button
-                    component={RouterLink}
-                    to="/reserve-table"
-                    sx={navLinkStyles}
-                  >
-                    Reserve Table
-                  </Button>
-                )}
+              ))}
 
-                {isWaiter && (
-                  <>
-                    <Button component={RouterLink} to="/pos" sx={navLinkStyles}>
-                      POS
-                    </Button>
-                    <Button
-                      component={RouterLink}
-                      to="/orders"
-                      sx={navLinkStyles}
-                    >
-                      Orders
-                    </Button>
-                  </>
-                )}
-
-                {isAdmin && (
-                  <>
-                    <Button component={RouterLink} to="/pos" sx={navLinkStyles}>
-                      POS
-                    </Button>
-                    <Button
-                      component={RouterLink}
-                      to="/admin"
-                      sx={navLinkStyles}
-                    >
-                      Dashboard
-                    </Button>
-                    <Button
-                      component={RouterLink}
-                      to="/admin/orders"
-                      sx={navLinkStyles}
-                    >
-                      Manage Orders
-                    </Button>
-                    <Button
-                      component={RouterLink}
-                      to="/admin/tables"
-                      sx={navLinkStyles}
-                    >
-                      Manage Tables
-                    </Button>
-
-                    <Button
-                      component={RouterLink}
-                      to="/admin/reservations"
-                      sx={navLinkStyles}
-                    >
-                      Reservations
-                    </Button>
-
-                    <Button
-                      component={RouterLink}
-                      to="/admin/menu"
-                      sx={navLinkStyles}
-                    >
-                      Manage Menu
-                    </Button>
-                    <Button
-                      component={RouterLink}
-                      to="/kitchen"
-                      sx={navLinkStyles}
-                    >
-                      Kitchen
-                    </Button>
-                    <Button
-                      component={RouterLink}
-                      to="/admin/staff"
-                      sx={navLinkStyles}
-                    >
-                      Manage Staff
-                    </Button>
-                  </>
-                )}
-
-                {isKitchen && (
-                  <Button
-                    component={RouterLink}
-                    to="/kitchen"
-                    sx={navLinkStyles}
-                  >
-                    Kitchen
-                  </Button>
-                )}
-
-                <Button
-                  variant="contained"
-                  color="primary"
-                  onClick={handleLogout}
-                >
-                  Logout
-                </Button>
-              </>
+            {isAuthenticated && (
+              <Button variant="contained" color="primary" onClick={handleLogout}>
+                Logout
+              </Button>
             )}
           </Box>
+
+          {/* Mobile Hamburger */}
+          <IconButton
+            sx={{ display: { xs: "flex", md: "none" } }}
+            onClick={() => setOpen(true)}
+          >
+            <MenuIcon />
+          </IconButton>
+
+          {/* Mobile Drawer */}
+          <Drawer anchor="right" open={open} onClose={() => setOpen(false)}>
+            <List sx={{ width: 260 }}>
+              {menuItems
+                .filter((item) => item.show)
+                .map((item) => (
+                  <ListItem key={item.label} disablePadding>
+                    <ListItemButton
+                      component={RouterLink}
+                      to={item.path}
+                      onClick={() => setOpen(false)}
+                    >
+                      <ListItemText primary={item.label} />
+                    </ListItemButton>
+                  </ListItem>
+                ))}
+
+              {isAuthenticated && (
+                <ListItem disablePadding>
+                  <ListItemButton onClick={handleLogout}>
+                    <ListItemText primary="Logout" />
+                  </ListItemButton>
+                </ListItem>
+              )}
+            </List>
+          </Drawer>
         </Toolbar>
       </Container>
     </AppBar>
