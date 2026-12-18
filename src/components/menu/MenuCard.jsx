@@ -89,7 +89,8 @@ const MenuCard = ({ item, onAddToCart }) => {
 
         <Stack
           display:flex
-          // direction="row"
+          direction="column"
+          spacing={1}
           justifyContent="space-between"
           alignItems="center"
           sx={{ mt: "auto", pt: 1 }}

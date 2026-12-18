@@ -32,7 +32,7 @@ const AppRoutes = () => {
       <Route
         path="/checkout"
         element={
-          <RoleRoute allowedRoles={["customer", "admin", "waiter"]}>
+          <RoleRoute allowedRoles={["user","customer", "admin", "waiter"]}>
             <CheckoutPage />
           </RoleRoute>
         }

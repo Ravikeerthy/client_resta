@@ -48,22 +48,60 @@ const MainNavBar = () => {
     { label: "Home", path: "/", show: true },
     { label: "Menu", path: "/menu", show: true },
 
+    { label: `Cart(${cartCount})`, path: "/cart", show: true },
+
     { label: "Login", path: "/login", show: !isAuthenticated },
     { label: "Register", path: "/register", show: !isAuthenticated },
 
-    { label: "My Reservations", path: "/my-reservations", show: isAuthenticated && isCustomer },
-    { label: "Reserve Table", path: "/reserve-table", show: isAuthenticated && isCustomer },
+    {
+      label: "My Reservations",
+      path: "/my-reservations",
+      show: isAuthenticated && isCustomer,
+    },
+    {
+      label: "Reserve Table",
+      path: "/reserve-table",
+      show: isAuthenticated && isCustomer,
+    },
 
-    { label: "POS", path: "/pos", show: isAuthenticated && (isAdmin || isWaiter) },
+    {
+      label: "POS",
+      path: "/pos",
+      show: isAuthenticated && (isAdmin || isWaiter),
+    },
     { label: "Orders", path: "/orders", show: isAuthenticated && isWaiter },
 
     { label: "Dashboard", path: "/admin", show: isAuthenticated && isAdmin },
-    { label: "Manage Orders", path: "/admin/orders", show: isAuthenticated && isAdmin },
-    { label: "Manage Tables", path: "/admin/tables", show: isAuthenticated && isAdmin },
-    { label: "Reservations", path: "/admin/reservations", show: isAuthenticated && isAdmin },
-    { label: "Manage Menu", path: "/admin/menu", show: isAuthenticated && isAdmin },
-    { label: "Kitchen", path: "/kitchen", show: isAuthenticated && (isAdmin || isKitchen) },
-    { label: "Manage Staff", path: "/admin/staff", show: isAuthenticated && isAdmin },
+    {
+      label: "Manage Orders",
+      path: "/admin/orders",
+      show: isAuthenticated && isAdmin,
+    },
+    {
+      label: "Manage Tables",
+      path: "/admin/tables",
+      show: isAuthenticated && isAdmin,
+    },
+    {
+      label: "Reservations",
+      path: "/admin/reservations",
+      show: isAuthenticated && isAdmin,
+    },
+    {
+      label: "Manage Menu",
+      path: "/admin/menu",
+      show: isAuthenticated && isAdmin,
+    },
+    {
+      label: "Kitchen",
+      path: "/kitchen",
+      show: isAuthenticated && (isAdmin || isKitchen),
+    },
+    {
+      label: "Manage Staff",
+      path: "/admin/staff",
+      show: isAuthenticated && isAdmin,
+    },
   ];
 
   return (
@@ -120,7 +158,11 @@ const MainNavBar = () => {
               ))}
 
             {isAuthenticated && (
-              <Button variant="contained" color="primary" onClick={handleLogout}>
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={handleLogout}
+              >
                 Logout
               </Button>
             )}
